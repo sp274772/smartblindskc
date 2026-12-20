@@ -14,7 +14,7 @@ export function Navbar() {
             <Logo className="text-stone-800" />
           </Link>
           
-          <div className="hidden md:flex space-x-8">
+          <div className="hidden lg:flex space-x-6 xl:space-x-8 whitespace-nowrap">
             <Link to="/#blinds" className="text-stone-600 hover:text-stone-900 transition-colors">Blinds & Shades</Link>
             <Link to="/#curtains" className="text-stone-600 hover:text-stone-900 transition-colors">Curtains</Link>
             <Link to="/#smart-integration" className="text-stone-600 hover:text-stone-900 transition-colors">Smart Home</Link>
@@ -22,13 +22,13 @@ export function Navbar() {
             <Link to="/#about" className="text-stone-600 hover:text-stone-900 transition-colors">About</Link>
           </div>
 
-          <div className="hidden md:flex">
+          <div className="hidden lg:flex whitespace-nowrap">
             <Link to="/#contact" className="bg-stone-900 text-white px-6 py-2.5 rounded-full hover:bg-stone-800 transition-colors font-medium">
               Book Free Consultation
             </Link>
           </div>
 
-          <div className="md:hidden flex items-center">
+          <div className="lg:hidden flex items-center">
             <button onClick={() => setIsOpen(!isOpen)} className="text-stone-600 hover:text-stone-900">
               {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -38,7 +38,7 @@ export function Navbar() {
 
       {/* Mobile menu */}
       {isOpen && (
-        <div className="md:hidden bg-white border-b border-stone-100">
+        <div className="lg:hidden bg-white border-b border-stone-100">
           <div className="px-4 pt-2 pb-6 space-y-2 shadow-lg">
             <Link to="/#blinds" onClick={() => setIsOpen(false)} className="block py-3 text-stone-600 hover:text-stone-900 border-b border-stone-50">Blinds & Shades</Link>
             <Link to="/#curtains" onClick={() => setIsOpen(false)} className="block py-3 text-stone-600 hover:text-stone-900 border-b border-stone-50">Curtains</Link>
