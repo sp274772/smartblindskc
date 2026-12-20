@@ -5,7 +5,7 @@ import { Products } from './Products';
 import { Process } from './Process';
 import { Contact } from './Contact';
 import { SmartIntegration } from './SmartIntegration';
-import { RecentProjects } from './RecentProjects';
+import { Gallery } from './Gallery';
 import { Testimonials } from './Testimonials';
 
 export function Home() {
@@ -20,7 +20,7 @@ export function Home() {
       <About />
       <SmartIntegration />
       <Process />
-      <RecentProjects />
+      <Gallery />
       <Testimonials />
       <Contact />
     </main>
