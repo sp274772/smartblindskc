@@ -73,7 +73,7 @@ export default function App() {
   return (
     <Router>
       <ScrollToTop />
-      <div className="min-h-screen bg-stone-50 font-sans text-stone-900">
+      <div className="min-h-screen overflow-x-clip bg-stone-50 font-sans text-stone-900">
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />

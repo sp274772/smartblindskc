@@ -6,8 +6,8 @@ export function Footer() {
   return (
     <footer className="bg-stone-900 text-stone-300 py-16 border-t border-stone-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
-          <div className="col-span-1 md:col-span-1">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+          <div className="col-span-1">
             <Logo className="text-white mb-6" />
             <p className="text-stone-400 text-sm leading-relaxed">
               Premium blinds, shades, and curtains for your home. We bring the showroom to you with our free in-home consultation.
