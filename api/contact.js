@@ -6,6 +6,8 @@ const CALL_US = 'We could not send your message. Please call us at 913-207-8875.
 const clean = (value, maxLength) =>
   typeof value === 'string' ? value.trim().slice(0, maxLength) : '';
 const oneLine = (value, maxLength) => clean(value, maxLength).replace(/\s+/g, ' ');
+// Values pasted into Vercel can carry a trailing line break.
+const setting = (key) => (process.env[key] ?? '').trim();
 const escapeHtml = (text) =>
   text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -29,27 +31,28 @@ export default async function contact(req, res) {
     return res.status(400).json({ error: 'Please enter a valid email address.' });
   }
 
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
-  if (!SMTP_USER || !SMTP_PASS) {
+  const user = setting('SMTP_USER');
+  const pass = setting('SMTP_PASS');
+  if (!user || !pass) {
     console.error('Contact form: SMTP_USER and SMTP_PASS are not set.');
     return res.status(503).json({ error: CALL_US });
   }
 
-  const port = Number(SMTP_PORT) || 465;
+  const port = Number(setting('SMTP_PORT')) || 465;
   try {
     const transporter = nodemailer.createTransport({
-      host: SMTP_HOST || 'smtppro.zoho.com',
+      host: setting('SMTP_HOST') || 'smtppro.zoho.com',
       port,
       secure: port === 465,
-      auth: { user: SMTP_USER, pass: SMTP_PASS },
+      auth: { user, pass },
       connectionTimeout: 8000,
       greetingTimeout: 8000,
       socketTimeout: 8000,
     });
 
-    // Mail must come from our own mailbox; Reply goes to the customer.
+    // Mail must come from our own address; Reply goes to the customer.
     await transporter.sendMail({
-      from: { name: 'SmartBlindsKC Website', address: SMTP_USER },
+      from: setting('SMTP_FROM') || { name: 'SmartBlindsKC Website', address: user },
       replyTo: { name, address: email },
       to: SEND_TO,
       subject: `New website message from ${name}`,
