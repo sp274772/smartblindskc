@@ -3,6 +3,7 @@
     { "source": "/product/:slug", "destination": "/index.html" },
     { "source": "/privacy", "destination": "/index.html" },
     { "source": "/terms", "destination": "/index.html" },
-    { "source": "/faq", "destination": "/index.html" }
+    { "source": "/faq", "destination": "/index.html" },
+    { "source": "/gallery", "destination": "/index.html" }
   ]
 }

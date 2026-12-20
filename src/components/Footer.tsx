@@ -17,11 +17,11 @@ export function Footer() {
           <div>
             <h4 className="text-white font-medium mb-6">Products</h4>
             <ul className="space-y-3 text-sm">
-              <li><a href="#blinds" className="hover:text-white transition-colors">Zebra Blinds</a></li>
-              <li><a href="#blinds" className="hover:text-white transition-colors">Roller Shades</a></li>
-              <li><a href="#blinds" className="hover:text-white transition-colors">Cellular Shades</a></li>
-              <li><a href="#blinds" className="hover:text-white transition-colors">Roman Shades</a></li>
-              <li><a href="#curtains" className="hover:text-white transition-colors">Custom Curtains</a></li>
+              <li><Link to="/#blinds" className="hover:text-white transition-colors">Zebra Blinds</Link></li>
+              <li><Link to="/#blinds" className="hover:text-white transition-colors">Roller Shades</Link></li>
+              <li><Link to="/#blinds" className="hover:text-white transition-colors">Cellular Shades</Link></li>
+              <li><Link to="/#blinds" className="hover:text-white transition-colors">Roman Shades</Link></li>
+              <li><Link to="/#curtains" className="hover:text-white transition-colors">Custom Curtains</Link></li>
             </ul>
           </div>
 

@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'motion/react';
+import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { galleryPhotos } from '../data/gallery';
+import { galleryPhotos, photoUrl } from '../data/gallery';
 
-const src = (image: string) => `/gallery/${image}`;
-
-export function Gallery() {
+export function GalleryPage() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const isOpen = openIndex !== null;
 
@@ -32,23 +30,19 @@ export function Gallery() {
   const controlClass = 'absolute z-10 p-3 rounded-full bg-black/50 text-white hover:bg-stone-600 transition-colors';
 
   return (
-    <section id="gallery" className="py-24 bg-stone-50">
+    <main className="pt-32 pb-24 bg-stone-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+        <div
           className="flex flex-col md:flex-row md:items-end justify-between mb-12"
         >
           <div>
             <p className="text-sm font-bold tracking-[0.2em] text-stone-500 uppercase mb-4">Our Work</p>
-            <h2 className="text-4xl md:text-5xl font-light text-stone-900 tracking-tight">Gallery</h2>
+            <h1 className="text-4xl md:text-5xl font-light text-stone-900 tracking-tight">Gallery</h1>
           </div>
           <p className="text-stone-500 max-w-md mt-4 md:mt-0">
             Real windows in real homes. Every photo here is a finished SmartBlindsKC installation.
           </p>
-        </motion.div>
+        </div>
 
         <div className="columns-2 lg:columns-3 gap-3 sm:gap-6">
           {galleryPhotos.map((photo, index) => (
@@ -61,7 +55,7 @@ export function Gallery() {
             >
               <span className="block overflow-hidden rounded-2xl sm:rounded-3xl shadow-md group-hover:shadow-xl transition-shadow duration-500">
                 <img
-                  src={src(photo.image)}
+                  src={photoUrl(photo)}
                   alt=""
                   width={photo.width}
                   height={photo.height}
@@ -76,9 +70,9 @@ export function Gallery() {
         </div>
 
         <div className="text-center mt-8">
-          <a href="#contact" className="inline-block bg-stone-900 text-white px-8 py-4 rounded-full font-medium hover:bg-stone-800 transition-colors">
+          <Link to="/#contact" className="inline-block bg-stone-900 text-white px-8 py-4 rounded-full font-medium hover:bg-stone-800 transition-colors">
             Get this look in your home
-          </a>
+          </Link>
         </div>
       </div>
 
@@ -100,7 +94,7 @@ export function Gallery() {
             <ChevronRight size={24} />
           </button>
           <img
-            src={src(openPhoto.image)}
+            src={photoUrl(openPhoto)}
             alt={`${openPhoto.product}, ${openPhoto.title.toLowerCase()}`}
             onClick={e => e.stopPropagation()}
             className="max-w-full max-h-[80vh] object-contain rounded-2xl"
@@ -111,6 +105,6 @@ export function Gallery() {
           </p>
         </div>
       )}
-    </section>
+    </main>
   );
 }

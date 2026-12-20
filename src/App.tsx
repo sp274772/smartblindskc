@@ -5,11 +5,12 @@ import { ProductDetail } from './components/ProductDetail';
 import { PrivacyPolicy } from './components/PrivacyPolicy';
 import { TermsOfService } from './components/TermsOfService';
 import { FAQ } from './components/FAQ';
+import { GalleryPage } from './components/GalleryPage';
 import { Footer } from './components/Footer';
 import { useEffect, useRef } from 'react';
 
 function ScrollToTop() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
   const initialLoad = useRef(true);
 
   useEffect(() => {
@@ -46,7 +47,7 @@ function ScrollToTop() {
         element.scrollIntoView({ behavior: 'smooth' });
       }
     }
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
 
   return null;
 }
@@ -81,6 +82,7 @@ export default function App() {
           <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/terms" element={<TermsOfService />} />
           <Route path="/faq" element={<FAQ />} />
+          <Route path="/gallery" element={<GalleryPage />} />
         </Routes>
         <Footer />
       </div>

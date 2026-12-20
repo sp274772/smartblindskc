@@ -1,5 +1,5 @@
 export interface GalleryPhoto {
-  /** File in public/gallery. */
+  /** File in public/gallery-photos. */
   image: string;
   title: string;
   product: string;
@@ -8,7 +8,7 @@ export interface GalleryPhoto {
   height: number;
 }
 
-// Finished SmartBlindsKC jobs only. To add one, put the photo in public/gallery and list it here.
+// Finished SmartBlindsKC jobs only. To add one, put the photo in public/gallery-photos and list it here.
 export const galleryPhotos: GalleryPhoto[] = [
   { image: 'two-story-wall.webp', title: 'Two-story living room', product: 'Zebra shades', width: 900, height: 1600 },
   { image: 'bay-window.webp', title: 'Bay window', product: 'Zebra shades', width: 1400, height: 1116 },
@@ -21,3 +21,5 @@ export const galleryPhotos: GalleryPhoto[] = [
   { image: 'three-levels.webp', title: 'Three levels of windows', product: 'Zebra shades', width: 580, height: 860 },
   { image: 'arched-window.webp', title: 'Arched window', product: 'Zebra shades', width: 1024, height: 576 },
 ];
+
+export const photoUrl = (photo: GalleryPhoto) => `/gallery-photos/${photo.image}`;

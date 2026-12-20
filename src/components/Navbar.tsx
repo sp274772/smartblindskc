@@ -17,7 +17,7 @@ export function Navbar() {
           <div className="hidden lg:flex space-x-6 xl:space-x-8 whitespace-nowrap">
             <Link to="/#blinds" className="text-stone-600 hover:text-stone-900 transition-colors">Blinds & Shades</Link>
             <Link to="/#curtains" className="text-stone-600 hover:text-stone-900 transition-colors">Curtains</Link>
-            <Link to="/#gallery" className="text-stone-600 hover:text-stone-900 transition-colors">Gallery</Link>
+            <Link to="/gallery" className="text-stone-600 hover:text-stone-900 transition-colors">Gallery</Link>
             <Link to="/#our-process" className="text-stone-600 hover:text-stone-900 transition-colors">Process</Link>
             <Link to="/#about" className="text-stone-600 hover:text-stone-900 transition-colors">About</Link>
           </div>
@@ -42,7 +42,7 @@ export function Navbar() {
           <div className="px-4 pt-2 pb-6 space-y-2 shadow-lg">
             <Link to="/#blinds" onClick={() => setIsOpen(false)} className="block py-3 text-stone-600 hover:text-stone-900 border-b border-stone-50">Blinds & Shades</Link>
             <Link to="/#curtains" onClick={() => setIsOpen(false)} className="block py-3 text-stone-600 hover:text-stone-900 border-b border-stone-50">Curtains</Link>
-            <Link to="/#gallery" onClick={() => setIsOpen(false)} className="block py-3 text-stone-600 hover:text-stone-900 border-b border-stone-50">Gallery</Link>
+            <Link to="/gallery" onClick={() => setIsOpen(false)} className="block py-3 text-stone-600 hover:text-stone-900 border-b border-stone-50">Gallery</Link>
             <Link to="/#our-process" onClick={() => setIsOpen(false)} className="block py-3 text-stone-600 hover:text-stone-900 border-b border-stone-50">Process</Link>
             <Link to="/#about" onClick={() => setIsOpen(false)} className="block py-3 text-stone-600 hover:text-stone-900 border-b border-stone-50">About</Link>
             <Link to="/#contact" onClick={() => setIsOpen(false)} className="block text-center w-full mt-4 bg-stone-900 text-white px-6 py-3 rounded-full font-medium">Book Free Consultation</Link>
