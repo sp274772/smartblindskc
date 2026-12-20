@@ -49,7 +49,7 @@ export function Hero() {
   const prevSlide = () => setCurrent((prev) => (prev - 1 + slides.length) % slides.length);
 
   return (
-    <section id="home" className="relative h-screen w-full overflow-hidden bg-stone-100">
+    <section id="home" className="relative min-h-screen sm:h-screen w-full overflow-hidden bg-stone-100">
       {/* Background Image Slider */}
       <div className="absolute inset-0 z-0">
         <AnimatePresence mode="popLayout">
@@ -73,7 +73,7 @@ export function Hero() {
       </div>
 
       {/* Static Content Overlay */}
-      <div className="absolute inset-0 z-20 flex items-center px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div className="relative sm:absolute sm:inset-0 min-h-screen sm:min-h-0 pt-28 pb-24 sm:py-0 z-20 flex items-center px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="max-w-2xl text-left">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -108,15 +108,15 @@ export function Hero() {
                   Explore Our Collections
                 </a>
               </div>
-              <div className="flex items-center text-white group whitespace-nowrap">
-                <div className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center mr-4 border border-white/20 group-hover:bg-stone-500 transition-colors">
+              <a href="tel:+19132078875" className="flex items-center text-white group whitespace-nowrap">
+                <div className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center mr-3 sm:mr-4 border border-white/20 group-hover:bg-stone-500 transition-colors">
                   <Phone size={20} />
                 </div>
                 <div className="text-left">
                   <p className="text-xs text-white/60 uppercase tracking-widest font-bold">Call Us Today</p>
-                  <p className="text-xl font-medium whitespace-nowrap">913-207-8875</p>
+                  <p className="text-lg sm:text-xl font-medium whitespace-nowrap">913-207-8875</p>
                 </div>
-              </div>
+              </a>
             </div>
           </motion.div>
         </div>
@@ -128,20 +128,20 @@ export function Hero() {
       />
 
       {/* Navigation Controls */}
-      <div className="absolute bottom-12 left-0 right-0 z-30 px-4 sm:px-8 flex items-center justify-between max-w-7xl mx-auto">
-        <div className="flex space-x-2 sm:space-x-3">
+      <div className="absolute bottom-6 sm:bottom-12 left-0 right-0 z-30 px-4 sm:px-8 flex items-center justify-end sm:justify-between max-w-7xl mx-auto pointer-events-none">
+        <div className="hidden sm:flex space-x-3 pointer-events-auto">
           {slides.map((_, index) => (
             <button
               key={index}
               onClick={() => setCurrent(index)}
               className={`h-1.5 transition-all duration-500 rounded-full ${
-                index === current ? "bg-stone-500 w-8 sm:w-12" : "bg-white/30 w-3 sm:w-6 hover:bg-white/60"
+                index === current ? "bg-stone-500 w-12" : "bg-white/30 w-6 hover:bg-white/60"
               }`}
             />
           ))}
         </div>
         
-        <div className="flex space-x-4">
+        <div className="flex space-x-2 sm:space-x-4 pointer-events-auto">
           <button 
             onClick={prevSlide}
             aria-label="Previous slide"
