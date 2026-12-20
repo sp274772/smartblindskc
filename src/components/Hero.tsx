@@ -128,14 +128,14 @@ export function Hero() {
       />
 
       {/* Navigation Controls */}
-      <div className="absolute bottom-12 left-0 right-0 z-30 px-8 flex items-center justify-between max-w-7xl mx-auto">
-        <div className="flex space-x-3">
+      <div className="absolute bottom-12 left-0 right-0 z-30 px-4 sm:px-8 flex items-center justify-between max-w-7xl mx-auto">
+        <div className="flex space-x-2 sm:space-x-3">
           {slides.map((_, index) => (
             <button
               key={index}
               onClick={() => setCurrent(index)}
               className={`h-1.5 transition-all duration-500 rounded-full ${
-                index === current ? "bg-stone-500 w-12" : "bg-white/30 w-6 hover:bg-white/60"
+                index === current ? "bg-stone-500 w-8 sm:w-12" : "bg-white/30 w-3 sm:w-6 hover:bg-white/60"
               }`}
             />
           ))}
@@ -144,12 +144,14 @@ export function Hero() {
         <div className="flex space-x-4">
           <button 
             onClick={prevSlide}
+            aria-label="Previous slide"
             className="p-3 rounded-full bg-white/10 text-white hover:bg-stone-500 backdrop-blur-md transition-all border border-white/10"
           >
             <ChevronLeft size={20} />
           </button>
           <button 
             onClick={nextSlide}
+            aria-label="Next slide"
             className="p-3 rounded-full bg-white/10 text-white hover:bg-stone-500 backdrop-blur-md transition-all border border-white/10"
           >
             <ChevronRight size={20} />

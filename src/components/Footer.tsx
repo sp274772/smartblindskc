@@ -1,5 +1,5 @@
 import { Logo } from './Logo';
-import { Facebook, Instagram, Twitter } from 'lucide-react';
+import { Instagram } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export function Footer() {
@@ -39,14 +39,8 @@ export function Footer() {
           <div>
             <h4 className="text-white font-medium mb-6">Connect</h4>
             <div className="flex space-x-4 mb-6">
-              <a href="#" className="text-stone-400 hover:text-white transition-colors">
-                <Facebook size={20} />
-              </a>
-              <a href="#" className="text-stone-400 hover:text-white transition-colors">
+              <a href="https://www.instagram.com/smartblindskc/" target="_blank" rel="noopener noreferrer" aria-label="SmartBlindsKC on Instagram" className="text-stone-400 hover:text-white transition-colors">
                 <Instagram size={20} />
-              </a>
-              <a href="#" className="text-stone-400 hover:text-white transition-colors">
-                <Twitter size={20} />
               </a>
             </div>
             <p className="text-sm text-stone-400">
