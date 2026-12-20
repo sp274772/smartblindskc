@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { Phone, Mail, Globe, MapPin, Loader2, CheckCircle2 } from 'lucide-react';
 import React, { useState } from 'react';
+import { sendMessage } from '../lib/sendMessage';
 
 export function Contact() {
   const [formData, setFormData] = useState({
@@ -26,26 +27,12 @@ export function Contact() {
     setErrorMessage('');
 
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        setStatus('success');
-        setFormData({ name: '', email: '', phone: '', message: '' });
-      } else {
-        setStatus('error');
-        setErrorMessage(data.error || 'Something went wrong. Please try again.');
-      }
+      await sendMessage(formData);
+      setStatus('success');
+      setFormData({ name: '', email: '', phone: '', message: '' });
     } catch (error) {
       setStatus('error');
-      setErrorMessage('Failed to connect to the server. Please check your connection.');
+      setErrorMessage((error as Error).message);
     }
   };
 

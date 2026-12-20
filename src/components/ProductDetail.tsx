@@ -1,7 +1,8 @@
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowLeft, Check, Star, ShoppingCart, BookOpen, X, ChevronLeft, ChevronRight, Download } from 'lucide-react';
 import { Link, useParams, Navigate } from 'react-router-dom';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, FormEvent } from 'react';
+import { sendMessage } from '../lib/sendMessage';
 import { products } from '../data/products';
 import { Document, Page, pdfjs } from 'react-pdf';
 import 'react-pdf/dist/Page/AnnotationLayer.css';
@@ -21,6 +22,8 @@ export function ProductDetail() {
   const [activeImage, setActiveImage] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [isQuoteOpen, setIsQuoteOpen] = useState(false);
+  const [isSendingQuote, setIsSendingQuote] = useState(false);
+  const [quoteError, setQuoteError] = useState('');
   const [numPages, setNumPages] = useState<number>();
   const [pdfError, setPdfError] = useState<string | null>(null);
   const [isPdfLoading, setIsPdfLoading] = useState(true);
@@ -36,6 +39,28 @@ export function ProductDetail() {
   if (!product) {
     return <Navigate to="/" replace />;
   }
+
+  const handleQuoteSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = new FormData(e.currentTarget);
+
+    setIsSendingQuote(true);
+    setQuoteError('');
+    try {
+      await sendMessage({
+        name: String(form.get('name')),
+        email: String(form.get('email')),
+        phone: String(form.get('phone')),
+        message: `Quote request for ${product.name}\n\n${form.get('project')}`,
+      });
+      setIsQuoteOpen(false);
+      alert('Message sent successfully!');
+    } catch (error) {
+      setQuoteError((error as Error).message);
+    } finally {
+      setIsSendingQuote(false);
+    }
+  };
 
   const fabrics = [
     {
@@ -416,30 +441,29 @@ export function ProductDetail() {
               </div>
 
               <div className="p-6 overflow-y-auto max-h-[70vh]">
-                <form className="space-y-4" onSubmit={(e) => { 
-                  e.preventDefault(); 
-                  alert('Message sent successfully!'); 
-                  setIsQuoteOpen(false); 
-                }}>
+                <form className="space-y-4" onSubmit={handleQuoteSubmit}>
                   <div>
                     <label htmlFor="name" className="block text-sm font-medium text-stone-700 mb-1">Name</label>
-                    <input type="text" id="name" required className="w-full px-4 py-2 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-stone-900 focus:border-transparent" />
+                    <input type="text" id="name" name="name" required className="w-full px-4 py-2 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-stone-900 focus:border-transparent" />
                   </div>
                   <div>
                     <label htmlFor="email" className="block text-sm font-medium text-stone-700 mb-1">Email Address</label>
-                    <input type="email" id="email" required className="w-full px-4 py-2 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-stone-900 focus:border-transparent" />
+                    <input type="email" id="email" name="email" required className="w-full px-4 py-2 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-stone-900 focus:border-transparent" />
                   </div>
                   <div>
                     <label htmlFor="phone" className="block text-sm font-medium text-stone-700 mb-1">Phone Number</label>
-                    <input type="tel" id="phone" required className="w-full px-4 py-2 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-stone-900 focus:border-transparent" />
+                    <input type="tel" id="phone" name="phone" required className="w-full px-4 py-2 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-stone-900 focus:border-transparent" />
                   </div>
                   <div>
                     <label htmlFor="project" className="block text-sm font-medium text-stone-700 mb-1">Tell us about your project</label>
-                    <textarea id="project" rows={4} required className="w-full px-4 py-2 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-stone-900 focus:border-transparent resize-none"></textarea>
+                    <textarea id="project" name="project" rows={4} required className="w-full px-4 py-2 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-stone-900 focus:border-transparent resize-none"></textarea>
                   </div>
+                  {quoteError && (
+                    <p role="alert" className="text-red-500 text-sm font-medium">{quoteError}</p>
+                  )}
                   <div className="pt-4">
-                    <button type="submit" className="w-full bg-stone-900 text-white px-8 py-3.5 rounded-full font-medium hover:bg-stone-800 transition-colors">
-                      Send Message
+                    <button type="submit" disabled={isSendingQuote} className="w-full bg-stone-900 text-white px-8 py-3.5 rounded-full font-medium hover:bg-stone-800 transition-colors disabled:opacity-70">
+                      {isSendingQuote ? 'Sending...' : 'Send Message'}
                     </button>
                   </div>
                 </form>

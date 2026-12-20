@@ -1,6 +1,7 @@
 import { useState, FormEvent } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, ChevronRight, ChevronLeft, Check, Sun, Moon, Cloud, Smartphone, Hand, Home, Layers, Layout, Palette, Zap } from 'lucide-react';
+import { sendMessage } from '../lib/sendMessage';
 
 interface MoodBoardConfiguratorProps {
   isOpen: boolean;
@@ -57,6 +58,8 @@ export function MoodBoardConfigurator({ isOpen, onClose }: MoodBoardConfigurator
   const [currentStep, setCurrentStep] = useState(0);
   const [selections, setSelections] = useState<Record<string, string>>({});
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
   const handleSelect = (optionId: string) => {
     setSelections(prev => ({ ...prev, [steps[currentStep].id]: optionId }));
@@ -71,10 +74,29 @@ export function MoodBoardConfigurator({ isOpen, onClose }: MoodBoardConfigurator
     }
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsSubmitted(true);
-    // In a real app, you'd send the selections + contact info to your backend
+    const form = new FormData(e.currentTarget);
+    const choices = steps.map(step => {
+      const option = step.options.find(o => o.id === selections[step.id]);
+      return `${step.title}: ${option?.label ?? 'Not chosen'}`;
+    });
+
+    setIsSending(true);
+    setErrorMessage('');
+    try {
+      await sendMessage({
+        name: String(form.get('name')),
+        email: String(form.get('email')),
+        phone: String(form.get('phone')),
+        message: ['Project Configurator request', '', ...choices].join('\n'),
+      });
+      setIsSubmitted(true);
+    } catch (error) {
+      setErrorMessage((error as Error).message);
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const progress = ((currentStep + 1) / (steps.length + 1)) * 100;
@@ -199,21 +221,25 @@ export function MoodBoardConfigurator({ isOpen, onClose }: MoodBoardConfigurator
                       <form onSubmit={handleSubmit} className="space-y-4">
                         <div>
                           <label className="block text-sm font-medium text-stone-700 mb-1">Full Name</label>
-                          <input required type="text" className="w-full px-4 py-3 rounded-xl border border-stone-200 focus:ring-2 focus:ring-stone-900 focus:border-transparent outline-none transition-all" placeholder="John Doe" />
+                          <input required type="text" name="name" className="w-full px-4 py-3 rounded-xl border border-stone-200 focus:ring-2 focus:ring-stone-900 focus:border-transparent outline-none transition-all" placeholder="John Doe" />
                         </div>
                         <div>
                           <label className="block text-sm font-medium text-stone-700 mb-1">Email Address</label>
-                          <input required type="email" className="w-full px-4 py-3 rounded-xl border border-stone-200 focus:ring-2 focus:ring-stone-900 focus:border-transparent outline-none transition-all" placeholder="john@example.com" />
+                          <input required type="email" name="email" className="w-full px-4 py-3 rounded-xl border border-stone-200 focus:ring-2 focus:ring-stone-900 focus:border-transparent outline-none transition-all" placeholder="john@example.com" />
                         </div>
                         <div>
                           <label className="block text-sm font-medium text-stone-700 mb-1">Phone Number</label>
-                          <input required type="tel" className="w-full px-4 py-3 rounded-xl border border-stone-200 focus:ring-2 focus:ring-stone-900 focus:border-transparent outline-none transition-all" placeholder="(913) 000-0000" />
+                          <input required type="tel" name="phone" className="w-full px-4 py-3 rounded-xl border border-stone-200 focus:ring-2 focus:ring-stone-900 focus:border-transparent outline-none transition-all" placeholder="(913) 000-0000" />
                         </div>
+                        {errorMessage && (
+                          <p role="alert" className="text-red-500 text-sm font-medium">{errorMessage}</p>
+                        )}
                         <button 
                           type="submit"
-                          className="w-full bg-stone-900 text-white py-4 rounded-xl font-medium hover:bg-stone-800 transition-all shadow-lg mt-4"
+                          disabled={isSending}
+                          className="w-full bg-stone-900 text-white py-4 rounded-xl font-medium hover:bg-stone-800 transition-all shadow-lg mt-4 disabled:opacity-70"
                         >
-                          Send My Configuration
+                          {isSending ? 'Sending...' : 'Send My Configuration'}
                         </button>
                       </form>
                     </motion.div>
