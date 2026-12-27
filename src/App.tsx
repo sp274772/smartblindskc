@@ -7,6 +7,8 @@ import { TermsOfService } from './components/TermsOfService';
 import { FAQ } from './components/FAQ';
 import { GalleryPage } from './components/GalleryPage';
 import { Footer } from './components/Footer';
+import { Seo } from './components/Seo';
+import { NotFound } from './components/NotFound';
 import { useEffect, useRef } from 'react';
 
 function ScrollToTop() {
@@ -53,27 +55,10 @@ function ScrollToTop() {
 }
 
 export default function App() {
-  // Forcefully override title after full page load
-  useEffect(() => {
-    const setTitle = () => {
-      document.title = "SmartBlindsKC - Smart Blinds & Window Shades";
-      console.log("Tab title forcibly set after full load");
-    };
-
-    // Run after React mounts
-    setTitle();
-
-    // Also run after full window load to override any injected template
-    window.addEventListener("load", setTitle);
-
-    return () => {
-      window.removeEventListener("load", setTitle);
-    };
-  }, []);
-
   return (
     <Router>
       <ScrollToTop />
+      <Seo />
       <div className="min-h-screen overflow-x-clip bg-stone-50 font-sans text-stone-900">
         <Navbar />
         <Routes>
@@ -83,6 +68,7 @@ export default function App() {
           <Route path="/terms" element={<TermsOfService />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/gallery" element={<GalleryPage />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
         <Footer />
       </div>

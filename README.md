@@ -1,20 +1,25 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# SmartBlindsKC website
 
-# Run and deploy your AI Studio app
+Marketing site for SmartBlindsKC (https://smartblindskc.com): React + Vite + Tailwind, hosted on Vercel.
+Vercel deploys `main` to production automatically and builds a preview for every pull request.
 
-This contains everything you need to run your app locally.
+## Develop
 
-View your app in AI Studio: https://ai.studio/apps/c7f80901-3c08-446f-89ef-f341b46074c9
+```
+npm install
+npm run dev      # local dev server
+npm run lint     # type check
+npm run build    # production build into dist/
+```
 
-## Run Locally
+## Where things live
 
-**Prerequisites:**  Node.js
+- `src/data/products.ts` – product names, descriptions, specs, photos and fabric catalog PDFs
+- `src/data/gallery.ts` – finished-install photos (files in `public/gallery-photos`)
+- `src/data/faqs.ts` – FAQ questions and answers
+- `src/data/seo.ts` – page titles, descriptions, business details for search engines
+- `scripts/prerender.ts` – runs after the build and writes one HTML file per page (with its title,
+  description, structured data and readable text), plus `sitemap.xml`, `robots.txt` and `404.html`
+- `api/contact.js` – Vercel function that emails contact-form messages
 
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+A new product or page shows up in the sitemap automatically once it is in `products.ts` or `ROUTES` in `seo.ts`.

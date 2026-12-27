@@ -17,10 +17,10 @@ export function Footer() {
           <div>
             <h4 className="text-white font-medium mb-6">Products</h4>
             <ul className="space-y-3 text-sm">
-              <li><Link to="/#blinds" className="hover:text-white transition-colors">Zebra Blinds</Link></li>
-              <li><Link to="/#blinds" className="hover:text-white transition-colors">Roller Shades</Link></li>
-              <li><Link to="/#blinds" className="hover:text-white transition-colors">Cellular Shades</Link></li>
-              <li><Link to="/#blinds" className="hover:text-white transition-colors">Roman Shades</Link></li>
+              <li><Link to="/product/zebra-blinds" className="hover:text-white transition-colors">Zebra Blinds</Link></li>
+              <li><Link to="/product/roller-shades" className="hover:text-white transition-colors">Roller Shades</Link></li>
+              <li><Link to="/product/cellular-shades" className="hover:text-white transition-colors">Cellular Shades</Link></li>
+              <li><Link to="/product/roman-shades" className="hover:text-white transition-colors">Roman Shades</Link></li>
               <li><Link to="/#curtains" className="hover:text-white transition-colors">Custom Curtains</Link></li>
             </ul>
           </div>
@@ -30,6 +30,7 @@ export function Footer() {
             <ul className="space-y-3 text-sm">
               <li><Link to="/#about" className="hover:text-white transition-colors">About Us</Link></li>
               <li><Link to="/#contact" className="hover:text-white transition-colors">Contact</Link></li>
+              <li><Link to="/gallery" className="hover:text-white transition-colors">Gallery</Link></li>
               <li><Link to="/faq" className="hover:text-white transition-colors">FAQ</Link></li>
               <li><Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
               <li><Link to="/terms" className="hover:text-white transition-colors">Terms of Service</Link></li>
@@ -44,8 +45,8 @@ export function Footer() {
               </a>
             </div>
             <p className="text-sm text-stone-400">
-              Email: contact@smartblindsKC.com<br />
-              Phone: 913-207-8875
+              Email: <a href="mailto:contact@smartblindskc.com" className="hover:text-white transition-colors">contact@smartblindskc.com</a><br />
+              Phone: <a href="tel:+19132078875" className="hover:text-white transition-colors">913-207-8875</a>
             </p>
           </div>
         </div>

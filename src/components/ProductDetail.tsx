@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowLeft, Check, Star, ShoppingCart, BookOpen, X, ChevronLeft, ChevronRight, Download } from 'lucide-react';
+import { ArrowLeft, Check, ShoppingCart, BookOpen, X, ChevronLeft, ChevronRight, Download } from 'lucide-react';
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { useState, useEffect, FormEvent } from 'react';
 import { sendMessage } from '../lib/sendMessage';
@@ -132,15 +132,6 @@ export function ProductDetail() {
 
           {/* Product Info */}
           <div className="flex flex-col">
-            <div className="flex items-center space-x-2 mb-4">
-              <div className="flex text-amber-400">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={16} fill="currentColor" />
-                ))}
-              </div>
-              <span className="text-sm text-stone-500">(48 Reviews)</span>
-            </div>
-            
             <h1 className="text-3xl md:text-4xl font-light text-stone-900 mb-4 tracking-tight">
               {product.name}
             </h1>
