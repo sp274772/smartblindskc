@@ -29,7 +29,7 @@ export function Navbar() {
           </div>
 
           <div className="lg:hidden flex items-center">
-            <button onClick={() => setIsOpen(!isOpen)} className="text-stone-600 hover:text-stone-900">
+            <button onClick={() => setIsOpen(!isOpen)} aria-label={isOpen ? 'Close menu' : 'Open menu'} aria-expanded={isOpen} className="text-stone-600 hover:text-stone-900">
               {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>

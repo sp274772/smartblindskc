@@ -81,7 +81,7 @@ export function Contact() {
                 </div>
                 <div>
                   <p className="text-sm text-stone-500 mb-1">Email</p>
-                  <p className="font-medium text-lg">contact@smartblindsKC.com</p>
+                  <p className="font-medium text-lg">contact@smartblindskc.com</p>
                 </div>
               </div>
 
@@ -91,7 +91,7 @@ export function Contact() {
                 </div>
                 <div>
                   <p className="text-sm text-stone-500 mb-1">Website</p>
-                  <p className="font-medium text-lg">www.smartblindsKC.com</p>
+                  <p className="font-medium text-lg">www.smartblindskc.com</p>
                 </div>
               </div>
 
