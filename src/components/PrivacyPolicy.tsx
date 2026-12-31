@@ -46,7 +46,7 @@ export function PrivacyPolicy() {
 
               <h3 className="text-xl font-medium text-stone-900 mt-6 mb-3">Automated Digital Data:</h3>
               <ul className="list-disc pl-6 space-y-2">
-                <li><strong>Interaction Logs:</strong> How you navigate our site, which window collections you view most, and your approximate location to ensure we serve the Kansas City area.</li>
+                <li><strong>Interaction Logs:</strong> How you navigate our site, which window collections you view most, and your approximate location to ensure we serve your part of Kansas or Missouri.</li>
                 <li><strong>Technical Identifiers:</strong> IP addresses, browser versions, and device types used to access our digital platform.</li>
               </ul>
             </section>
@@ -107,7 +107,7 @@ export function PrivacyPolicy() {
                 <p>SmartBlindsKC</p>
                 <p>Email: privacy@smartblindskc.com</p>
                 <p>Phone: 913-207-8875</p>
-                <p>Service Area: Greater Kansas City</p>
+                <p>Service Area: Kansas and Missouri</p>
               </div>
             </section>
           </div>

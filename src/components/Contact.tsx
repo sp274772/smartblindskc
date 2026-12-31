@@ -101,7 +101,7 @@ export function Contact() {
                 </div>
                 <div>
                   <p className="text-sm text-stone-500 mb-1">Service Area</p>
-                  <p className="font-medium text-lg">Serving the Greater Kansas City Area</p>
+                  <p className="font-medium text-lg">Serving Kansas & Missouri</p>
                 </div>
               </div>
             </div>

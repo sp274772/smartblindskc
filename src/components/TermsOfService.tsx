@@ -18,7 +18,7 @@ export function TermsOfService() {
             <section>
               <h2 className="text-2xl font-medium text-stone-900 mb-4">1. Service Region & Availability</h2>
               <p>
-                <strong>SmartBlindsKC</strong> proudly serves the Greater Kansas City metropolitan area, covering residential and commercial properties across both Kansas and Missouri. While we strive to reach all local communities, service availability is subject to our current operational range. Please contact us directly to confirm if your specific location is within our primary service zone.
+                <strong>SmartBlindsKC</strong> proudly serves residential and commercial properties across both Kansas and Missouri. While we strive to reach all local communities, service availability is subject to our current operational range. Please contact us directly to confirm if your specific location is within our primary service zone.
               </p>
             </section>
 
@@ -127,7 +127,7 @@ export function TermsOfService() {
                 <p>SmartBlindsKC</p>
                 <p>Phone: 913-207-8875</p>
                 <p>Email: legal@smartblindskc.com</p>
-                <p>Address: Serving the Greater Kansas City Area</p>
+                <p>Address: Serving Kansas and Missouri</p>
               </div>
             </section>
           </div>

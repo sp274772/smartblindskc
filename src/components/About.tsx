@@ -87,7 +87,7 @@ export function About() {
             transition={{ duration: 0.5 }}
           >
             <h3 className="text-3xl font-light text-stone-900 mb-6 tracking-tight">
-              Elevating Homes in Kansas City
+              Elevating Homes Across Kansas & Missouri
             </h3>
             <div className="space-y-4 text-lg text-stone-600 font-light leading-relaxed">
               <p>

@@ -30,12 +30,12 @@ const productList = (category: 'blinds' | 'curtains') =>
 const contactLine = `<p>Call ${link(`tel:${SITE.phone.replace(/-/g, '')}`, SITE.phoneDisplay)} or email ${link(
   `mailto:${SITE.email}`,
   SITE.email,
-)} to book a free in-home consultation in the Greater Kansas City area.</p>`;
+)} to book a free in-home consultation across Kansas and Missouri.</p>`;
 
 function body(route: string): string {
   if (route === '/') {
     return `<h1>Transform Your Home with Smart Blinds</h1>
-<p>Premium motorized blinds with remote, app, and voice control. Free in-home consultation for all custom orders in the Greater Kansas City Area.</p>
+<p>Premium motorized blinds with remote, app, and voice control. Free in-home consultation for all custom orders across Kansas and Missouri.</p>
 <h2>Blinds &amp; Shades</h2>${productList('blinds')}
 <h2>Curtains &amp; Drapes</h2>${productList('curtains')}
 <h2>Smart home integration</h2><p>Works with Amazon Alexa, Google Home, Apple HomeKit and the companion app for schedules and scenes.</p>

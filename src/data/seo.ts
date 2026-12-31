@@ -18,9 +18,9 @@ export interface PageMeta {
 }
 
 const HOME: PageMeta = {
-  title: 'Motorized & Smart Blinds in Kansas City | SmartBlindsKC',
+  title: 'Motorized & Smart Blinds in Kansas & Missouri | SmartBlindsKC',
   description:
-    'Custom zebra blinds, shades and curtains with remote, app and voice control. Free in-home consultation and installation across the Greater Kansas City area.',
+    'Custom zebra blinds, shades and curtains with remote, app and voice control. Free in-home consultation and installation across Kansas and Missouri.',
   image: SITE.defaultImage,
 };
 
@@ -29,11 +29,11 @@ const STATIC_PAGES: Record<string, PageMeta> = {
   '/gallery': {
     title: 'Blinds & Shades Installation Gallery | SmartBlindsKC',
     description:
-      'Photos of finished SmartBlindsKC installs in Kansas City homes: zebra shades, printed roller shades, sheers and more.',
+      'Photos of finished SmartBlindsKC installs in real homes: zebra shades, printed roller shades, sheers and more.',
     image: SITE.defaultImage,
   },
   '/faq': {
-    title: 'Window Treatment FAQ | SmartBlindsKC Kansas City',
+    title: 'Window Treatment FAQ | SmartBlindsKC Kansas & Missouri',
     description:
       'Service area, timelines, warranty, smart home setup and payment questions about custom blinds and shades from SmartBlindsKC.',
     image: SITE.defaultImage,
@@ -54,8 +54,8 @@ export function productMeta(id: string): PageMeta | undefined {
   const p = products.find((x) => x.id === id);
   if (!p) return undefined;
   return {
-    title: `Custom ${p.name} in Kansas City | SmartBlindsKC`,
-    description: `${p.description} Made to measure, with motorized options and free in-home consultation in the Greater Kansas City area.`,
+    title: `Custom ${p.name} in Kansas & Missouri | SmartBlindsKC`,
+    description: `${p.description} Made to measure, with motorized options and free in-home consultation across Kansas and Missouri.`,
     image: p.images[0] ?? SITE.defaultImage,
   };
 }
@@ -90,9 +90,9 @@ export const businessSchema = {
   email: SITE.email,
   image: absoluteUrl(SITE.defaultImage),
   description: HOME.description,
-  areaServed: {
-    '@type': 'AdministrativeArea',
-    name: 'Greater Kansas City metropolitan area (Kansas and Missouri)',
-  },
+  areaServed: [
+    { '@type': 'State', name: 'Kansas' },
+    { '@type': 'State', name: 'Missouri' },
+  ],
   sameAs: [SITE.instagram],
 };

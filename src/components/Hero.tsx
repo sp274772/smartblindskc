@@ -89,7 +89,7 @@ export function Hero() {
             </h1>
             <p className="text-lg md:text-xl text-white/90 mb-12 font-light leading-relaxed">
               Premium motorized blinds with remote, app, and voice control. 
-              Free in-home consultation for all custom orders in the Greater Kansas City Area.
+              Free in-home consultation for all custom orders across Kansas and Missouri.
             </p>
             
             <div className="flex flex-col lg:flex-row items-start lg:items-center gap-6 md:gap-8">

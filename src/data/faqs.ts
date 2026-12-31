@@ -6,8 +6,8 @@ export interface Faq {
 // Shown on /faq and also published to search engines as FAQ structured data.
 export const faqs: Faq[] = [
   {
-    question: "What areas of Kansas City do you serve?",
-    answer: "SmartBlindsKC proudly serves the entire Greater Kansas City metropolitan area, including communities in both Kansas and Missouri. We bring our mobile showroom directly to your home for a free consultation."
+    question: "What areas do you serve?",
+    answer: "SmartBlindsKC proudly serves homes across Kansas and Missouri, including Kansas City, Overland Park, Olathe and St. Louis. Call us to check your area. We bring our mobile showroom directly to your home for a free consultation."
   },
   {
     question: "How long does a typical project take from start to finish?",
